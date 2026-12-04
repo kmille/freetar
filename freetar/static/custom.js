@@ -93,6 +93,7 @@ function pauseScrolling(delay) {
 // Clears the interval that got set up in `startScrolling`
 function stopScrolling() {
     clearInterval(scrollInterval);
+    scrollInterval = null;
 }
 
 
