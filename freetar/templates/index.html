@@ -114,9 +114,9 @@
       reader.onload = function (e) {
         const content = e.target.result;
         localStorage.setItem("favorites", content);
+        location.reload();
       };
       reader.readAsText(file);
-      location.reload();
     }
   }
 </script>
