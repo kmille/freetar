@@ -133,11 +133,15 @@ class Search:
             self.total_pages = data['store']['page']['data']['pagination']['total']
             self.current_page = data['store']['page']['data']['pagination']['current']
             #print(json.dumps(data, indent=4))
-        except requests.exceptions.RequestException:
-            # don't print full URL here, in case of 404
-            raise FreetarError(f"Could not find any chords for '{value}'.")
+        except requests.exceptions.HTTPError as e:
+            status = e.response.status_code if e.response is not None else None
+            if status == 404:
+                raise FreetarError(f"Could not find any chords for '{value}'.") from e
+            raise FreetarError(f"Upstream returned HTTP {status}") from e
+        except requests.exceptions.RequestException as e:
+            raise FreetarError(f"Could not reach upstream: {e.__class__.__name__}") from e
         except (KeyError, ValueError, AttributeError) as e:
-            raise FreetarError(f"Could not search for chords: {e}") from e
+            raise FreetarError(f"Could not parse search results: {e}") from e
 
     def get_results(self, data: object):
         results = data['store']['page']['data']['results']

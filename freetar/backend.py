@@ -111,7 +111,7 @@ def show_about():
 @app.errorhandler(500)
 @app.errorhandler(FreetarError)
 def internal_error(error):
-    logger.exception("Exception occured")
+    logger.exception(f"Exception occured for request {request.url}")
     search_term = request.args.get("search_term")
     return render_template('error.html',
                            search_term=search_term,
