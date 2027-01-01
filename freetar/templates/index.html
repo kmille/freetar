@@ -18,7 +18,7 @@
           {% if search_results %}
               {% for result in search_results.results %}
               <tr>
-                  <td class="artist"><a href="/search?search_term={{ result.artist_name }}">{{ result.artist_name}}</a></td>
+                  <td class="artist"><a href="/search?search_term={{ result.artist_name | urlencode }}">{{ result.artist_name}}</a></td>
                   <td class="song"><a href="{{ result.tab_url}}">{{ result.song_name}} (ver {{result.version}})</a></td>
                   <td class="rating" data-value="{{ result.rating }}">{{ result.rating}}/5 ({{result.votes}})</td>
                   <td class="type">{{ result._type}}</td>
@@ -39,7 +39,7 @@
                 <td>
                 {% if search_results.current_page > 1 %}
                     &nbsp;
-                    <a href="/search?search_term={{ search_term }}&page={{ search_results.current_page - 1 }}" >⇐&nbsp;</a>
+                    <a href="/search?search_term={{ search_term | urlencode }}&page={{ search_results.current_page - 1 }}" >⇐&nbsp;</a>
                 {% else %}
                     &nbsp;⇐
                 {% endif %}
@@ -48,7 +48,7 @@
                 <td>
                     <a    
                         {% if page + 1 != search_results.current_page %}
-                            href="/search?search_term={{ search_term }}&page={{ page + 1 }}"
+                            href="/search?search_term={{ search_term | urlencode }}&page={{ page + 1 }}"
                         {% endif %}
                     >{{ page + 1 }}
                     </a>
@@ -56,7 +56,7 @@
                 {% endfor %}
                 <td>
                 {% if search_results.current_page < search_results.total_pages %}
-                    <a href="/search?search_term={{ search_term }}&page={{ search_results.current_page + 1 }}" >&nbsp;⇒</a>
+                    <a href="/search?search_term={{ search_term | urlencode }}&page={{ search_results.current_page + 1 }}" >&nbsp;⇒</a>
                     &nbsp;
                 {% else %}
                     &nbsp;⇒
