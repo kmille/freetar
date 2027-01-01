@@ -5,7 +5,7 @@
   
   <div class="col-sm col-md-8 col-lg-9 col-12">
       <h5>
-          <a href="/search?search_term={{ tab.artist_name }}">{{ tab.artist_name }}</a> - {{ tab.song_name }} (ver {{tab.version }})
+          <a href="/search?search_term={{ tab.artist_name | urlencode }}">{{ tab.artist_name }}</a> - {{ tab.song_name }} (ver {{tab.version }})
           <span title="add/remove song to/from favs" class="favorite m-2 d-print-none" data-artist="{{tab.artist_name}}" data-song="{{tab.song_name}}" data-type="{{tab._type}}" data-rating="{{tab.rating}}" data-url="{{ request.path }}">★</span>
       </h5>
   </div>
